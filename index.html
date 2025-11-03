@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Clara 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@300;400&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #ffd6e0, #ffe6f2, #fff0f5);
+  animation: fondoAnimado 10s ease infinite alternate;
+  position: relative;
+}
+
+@keyframes fondoAnimado {
+  0% { background: linear-gradient(135deg, #ffd6e0, #ffe6f2); }
+  100% { background: linear-gradient(135deg, #ffe1ec, #ffd1dc); }
+}
+
+/* ---------- CARD INICIAL ---------- */
+.card {
+  max-width: 600px;
+  background: rgba(255,255,255,0.85);
+  margin: 60px auto 20px;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  z-index: 2;
+  position: relative;
+  animation: aparecer 1.5s ease;
+}
+
+.card h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.2em;
+  color: #d63384;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: #444;
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+/* ---------- ENCABEZADO ---------- */
+header {
+  text-align: center;
+  padding: 60px 20px 20px;
+  z-index: 2;
+  position: relative;
+}
+
+header h1,h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3.5em;
+  color: #d63384;
+  animation: aparecer 2s ease;
+}
+
+header p {
+  font-size: 1.3em;
+  color: #ff4da6;
+  border-right: 2px solid #ff4da6;
+  overflow: hidden;
+  display: inline-block;
+  white-space: nowrap;
+  animation: escribir 4s steps(40) 1s forwards, blink 0.8s step-end infinite;
+}
+
+@keyframes escribir { from { width: 0; } to { width: 100%; } }
+@keyframes blink { 50% { border-color: transparent; } }
+@keyframes aparecer { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+
+/* ---------- LÍNEA DE TIEMPO ---------- */
+.timeline {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 20px;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #d63384;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+.evento {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin: 30px 0;
+  width: 45%;
+  position: relative;
+  animation: flotar 6s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.evento::before {
+  content: "❤";
+  position: absolute;
+  top: 10px;
+  font-size: 22px;
+  color: #ff4da6;
+  animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+.evento:nth-child(odd) { left: 0; }
+.evento:nth-child(odd)::before { right: -20px; }
+.evento:nth-child(even) { left: 55%; }
+.evento:nth-child(even)::before { left: -20px; }
+
+.evento h3 {
+  color: #d63384;
+  margin-bottom: 5px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5em;
+}
+
+/* ---------- GALERÍA ---------- */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.galeria img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.galeria img:hover {
+  transform: scale(1.07);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* ---------- FINAL ---------- */
+.final {
+  text-align: center;
+  margin: 70px 0;
+  position: relative;
+  z-index: 3;
+}
+
+button {
+  background: #d63384;
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  padding: 15px 40px;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #ff4da6;
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ffb6c1;
+}
+
+/* ---------- CORAZONES ---------- */
+.corazon {
+  position: fixed;
+  color: #ff4da6;
+  font-size: 24px;
+  animation: flotarCorazon 6s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes flotarCorazon {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* ---------- SORPRESA ---------- */
+#sorpresa {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.98);
+  z-index: 20;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#sorpresa h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3em;
+  color: #d63384;
+  margin: 20px;
+}
+
+#sorpresa p {
+  color: #ff4da6;
+  font-size: 1.3em;
+  width: 80%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ---------- CONFETI ---------- */
+.confeti {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  top: -10px;
+  border-radius: 50%;
+  opacity: 0.9;
+  z-index: 30;
+  animation: caer 4s linear forwards;
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- EXPLOSIÓN ---------- */
+.explosion {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  z-index: 50;
+  animation: explotar 0.8s ease-out forwards;
+}
+
+@keyframes explotar {
+  0% { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(8); opacity: 0; }
+}
+
+/* ---------- FONDO EN MOVIMIENTO ---------- */
+#fondoMovil {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Detrás de todo */
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Fondo animado -->
+<canvas id="fondoMovil"></canvas>
+
+<div class="card">
+  <h2>Un pequeño regalo para vos 💕</h2>
+  <p> 
+  Cada sonrisa tuya es un motivo más para agradecer por tenerte cerca. 
+  Cada día a tu lado es un regalo. Gracias por todas las sonrisas, abrazos y momentos mágicos que compartimos. Te amo más de lo que las palabras pueden decir
+  se que es un regalo simple pero espero que te guste💖
+  </p>
+</div>
+
+<header>
+  <h1>Para vos, Clara 💖</h1>
+  <p>Te amo con todo mi corazon 💕</p>
+</header>
+
+<section class="timeline">
+  <div class="evento">
+    <h3>22/08/2025 — El comienzo</h3>
+    <p>Esa reaccion a tu historia que cambio todo.</p>
+  </div>
+  <div class="evento">
+    <h3>29/08/2025 — Nuestra primera cita</h3>
+    <p>Risas, nervios y la sensación de que el tiempo volaba.</p>
+  </div>
+  <div class="evento">
+    <h3>13/09/2025 — Te dije "Te amo"</h3>
+    <p>Fue la primera vez que lo senti en mi vida</p>
+  </div>
+  <div class="evento">
+    <h3>03/09/2025 — Te pedi que seas mi novia temporal</h3>
+    <p> desde ese dia fui el hombre mas feliz del mundo</p>
+  </div>
+  <div class="evento">
+    <h3>03/10/2025 — cumplimos 1 mes</h3>
+    <p> fue el mejor regalo que me hicieron en mi vida</p>
+  </div>
+  <div class="evento">
+    <h3>10/10/2025 — comimos a la luz de las velas</h3>
+    <p>siempre dijiste que querias comer a la luz de las velas asiq quise darte una sorpresa</p>
+  </div>
+  <div class="evento">
+    <h3>10/10/2025 — cumplimos 2 meses</h3>
+    <p>sos lo mejor que me paso en mi vida te amo mucho</p>
+  </div>
+  <div class="evento">
+    <h3>y todo lo que nos queda por vivir</h3>
+    <p></p>
+  </div>
+</section>
+
+<h2>Galeria de Fotos</h2>
+
+<section class="galeria">
+  <img src="WhatsApp Image 2025-11-03 at 05.03.12.jpeg" alt="Foto 1">
+  <img src="WhatsApp Image 2025-11-03 at 05.04.55 (2).jpeg" alt="Foto 2">
+  <img src="WhatsApp Image 2025-11-03 at 05.04.55.jpeg" alt="Foto 3">
+  <img src="WhatsApp Image 2025-11-03 at 05.04.56 (1).jpeg" alt="Foto 4">
+  <img src="WhatsApp Image 2025-11-03 at 05.04.56 (2).jpeg" alt="Foto 5">
+</section>
+
+<section class="final">
+  <button onclick="mostrarSorpresa(event)">💌 Tocá para ver algo lindo 💌</button>
+</section>
+
+<div id="sorpresa">
+  <h2 id="textoAmor"></h2>
+  <p>💖 Te amo, Sos la parte más linda de mis días. 💖</p>
+</div>
+
+<script>
+// Corazones flotantes
+function crearCorazon() {
+  const corazon = document.createElement("div");
+  corazon.classList.add("corazon");
+  corazon.textContent = "❤";
+  corazon.style.left = Math.random() * 100 + "vw";
+  corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+  corazon.style.animationDuration = 5 + Math.random() * 5 + "s";
+  document.body.appendChild(corazon);
+  setTimeout(() => corazon.remove(), 10000);
+}
+setInterval(crearCorazon, 400);
+
+// Efecto final
+function mostrarSorpresa(e) {
+  const explosion = document.createElement("div");
+  explosion.classList.add("explosion");
+  explosion.style.left = e.clientX + "px";
+  explosion.style.top = e.clientY + "px";
+  explosion.style.background = "#ff4da6";
+  document.body.appendChild(explosion);
+  setTimeout(() => explosion.remove(), 800);
+
+  const sorpresa = document.getElementById("sorpresa");
+  setTimeout(() => {
+    sorpresa.style.display = "flex";
+    escribirTexto("Te amo más de lo que las palabras pueden decir... 💞", "textoAmor");
+    lanzarConfeti();
+    for (let i = 0; i < 40; i++) setTimeout(crearCorazon, i * 150);
+  }, 700);
+}
+
+// Máquina de escribir
+function escribirTexto(texto, id) {
+  let i = 0;
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  const intervalo = setInterval(() => {
+    el.innerHTML += texto.charAt(i);
+    i++;
+    if (i >= texto.length) clearInterval(intervalo);
+  }, 80);
+}
+
+// Confeti
+function lanzarConfeti() {
+  for (let i = 0; i < 100; i++) {
+    const confeti = document.createElement("div");
+    confeti.classList.add("confeti");
+    confeti.style.left = Math.random() * 100 + "vw";
+    confeti.style.background = ["#ff4da6","#ffb6c1","#d63384","#ffc0cb","#ff80bf"][Math.floor(Math.random()*5)];
+    confeti.style.animationDuration = 3 + Math.random() * 3 + "s";
+    document.body.appendChild(confeti);
+    setTimeout(() => confeti.remove(), 5000);
+  }
+}
+
+// ------------------ FONDO MOVIL ------------------
+const canvas = document.getElementById('fondoMovil');
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+class Burbuja {
+  constructor() {
+    this.x = Math.random() * width;
+    this.y = Math.random() * height;
+    this.radius = 5 + Math.random() * 10;
+    this.speedX = -0.5 + Math.random();
+    this.speedY = -0.5 + Math.random();
+    this.alpha = 0.2 + Math.random() * 0.5;
+  }
+  mover() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > width) this.speedX *= -1;
+    if (this.y < 0 || this.y > height) this.speedY *= -1;
+  }
+  dibujar() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(255,182,193,${this.alpha})`;
+    ctx.fill();
+  }
+}
+
+const burbujas = [];
+for(let i=0; i<80; i++) burbujas.push(new Burbuja());
+
+function animarFondo() {
+  ctx.clearRect(0,0,width,height);
+  burbujas.forEach(b => {
+    b.mover();
+    b.dibujar();
+  });
+  requestAnimationFrame(animarFondo);
+}
+animarFondo();
+
+</script>
+
+</body>
+</html>
